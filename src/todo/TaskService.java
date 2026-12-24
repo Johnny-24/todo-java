@@ -1,5 +1,10 @@
 package todo;
 
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -7,6 +12,7 @@ import java.util.Scanner;
 public class TaskService {
     private List<String> list;
     private final Scanner scanner;
+    private final String fileName = "todoListData.txt";
 
     public TaskService(Scanner scanner) {
         this.scanner = scanner;
@@ -62,5 +68,42 @@ public class TaskService {
         list.remove(id);
         System.out.println("Задача удалена!");
         System.out.println(" ");
+    }
+
+    // Заполнение сиска из файла
+    public void fillFromFile () {
+        Path path = Path.of(fileName);
+
+        try {
+            if (Files.notExists(path)) {
+                Files.createFile(path);
+                System.out.println("Создан файл: " + path.toAbsolutePath());
+                return;
+            }
+
+            try (Scanner file = new Scanner(path, StandardCharsets.UTF_8)) {
+                while (file.hasNextLine()) {
+                    String line = file.nextLine();
+                    if (!line.isBlank()) {
+                        list.add(line);
+                    }
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Ошибка при работе с файлом: " + e.getMessage());
+        }
+    }
+
+    // Запись в файл
+    public void writeInFile () {
+        try (PrintWriter file = new PrintWriter(fileName, StandardCharsets.UTF_8)) {
+            if (!list.isEmpty()) {
+                for (String task : list) {
+                    file.println(task);
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

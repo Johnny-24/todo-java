@@ -6,7 +6,7 @@ void main() {
 
     TaskService todoList = new TaskService(scanner);
     todoList.init();
-
+    todoList.fillFromFile();
 
     int variant = 0;
 
@@ -32,6 +32,7 @@ void main() {
                 todoList.removeTask();
             }
             case 5 -> {
+                todoList.writeInFile();
                 System.out.println("До свидания!");
             }
             default -> {
@@ -45,8 +46,8 @@ void main() {
  * Выводит весь список команд.
  */
 void help () {
-    System.out.println("1. Список задач");
-    System.out.println("2. Создать задачу");
+    System.out.println("1. Просмотреть весь список задач");
+    System.out.println("2. Создать новую задачу");
     System.out.println("3. Изменить задачу");
     System.out.println("4. удалить задачу");
     System.out.println("5. Выход");
