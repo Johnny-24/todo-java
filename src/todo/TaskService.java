@@ -8,6 +8,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import utils.Utils;
 
 public class TaskService {
     private List<String> list;
@@ -20,54 +21,102 @@ public class TaskService {
     }
 
     public void init() {
-        list.clear();
         System.out.println("Добро пожаловать в список задач!");
     }
 
     // Выводит весь список задач в консоль.
     public void printAllTasks () {
-        if (list.isEmpty()) {
-            System.out.println("Список пуст");
-            System.out.println(" ");
-        } else {
-            System.out.println(" ");
+        if (Utils.isNoEmptyList(list)) {
+            System.out.println();
             System.out.println("Список задач: ");
             int index = 1;
             for (String task : list) {
                 System.out.println(index + " " + task);
                 index++;
             }
-            System.out.println(" ");
+            System.out.println();
         }
     }
 
     // Создание элемента списка
     public void createTask () {
-        System.out.print("Введите название задачи: ");
-        String task = scanner.nextLine();
-        list.add(task);
-        System.out.println("Задача добавлена");
-        System.out.println(" ");
+        String task = "";
+        while (task.trim().isEmpty()) {
+            System.out.print("Введите название задачи: ");
+            task = scanner.nextLine();
+            if (task.trim().isEmpty()) {
+                System.out.println("Задача не может быть пустой, введите ее еще раз:");
+            } else {
+                list.add(task);
+                System.out.println("Задача добавлена");
+                System.out.println();
+            }
+        }
     }
 
     // Изменение элемента списка
     public void editTask () {
-        System.out.print("Введите номер задачи: ");
-        int id = Integer.parseInt(scanner.nextLine()) - 1;
-        System.out.print("Введите новое название задачи: ");
-        String newTask = scanner.nextLine();
-        list.set(id, newTask);
-        System.out.println("Задача изменена!");
-        System.out.println(" ");
+        if (Utils.isNoEmptyList(list)) {
+            int variant = -1;
+            while (variant <= 0 || variant > list.size()) {
+                System.out.print("Введите номер задачи или '0' для отмены: ");
+                try {
+                    variant = Integer.parseInt(scanner.nextLine());
+                } catch (NumberFormatException e) {
+                    variant = -1;
+                    System.out.println("Нужно ввести целое число, попробуйте ещё раз.");
+                }
+
+                if (variant == 0) {
+                    return;
+                }
+
+                if (variant != 0) {
+                    int index = variant - 1;
+                    if (list.size() < (variant)) {
+                        System.out.println("Такой задаычи не существует, попробуйте введите другой номер");
+                    } else {
+                        System.out.print("Введите новое название задачи: ");
+                        String newTask = scanner.nextLine();
+                        list.set(index, newTask);
+                        System.out.println("Задача изменена!");
+                        System.out.println();
+                    }
+                }
+            }
+        }
     }
 
     // Удаление элемента списка
     public void removeTask () {
-        System.out.print("Введите номер задачи: ");
-        int id = Integer.parseInt(scanner.nextLine()) - 1;
-        list.remove(id);
-        System.out.println("Задача удалена!");
-        System.out.println(" ");
+        if (Utils.isNoEmptyList(list)) {
+            int variant = -1;
+            while (!list.isEmpty() && variant <= 0 || !list.isEmpty() && variant > list.size()) {
+                System.out.print("Введите номер задачи или '0' для отмены: ");
+                try {
+                    variant = Integer.parseInt(scanner.nextLine());
+                } catch (NumberFormatException e) {
+                    variant = -1;
+                    System.out.println("Нужно ввести целое число, попробуйте ещё раз.");
+                }
+
+                if (variant == 0) {
+                    return;
+                }
+
+                if (variant != 0) {
+                    int index = variant - 1;
+                    if (list.size() < (variant)) {
+                        System.out.println("Такой задаычи не существует, попробуйте введите другой номер");
+                    } else {
+                        list.remove(index);
+                        variant--;
+                        System.out.println("Задача удалена!");
+                        System.out.println();
+                    }
+                }
+            }
+        }
     }
 
     // Заполнение сиска из файла
