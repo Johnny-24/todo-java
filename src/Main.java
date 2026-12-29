@@ -15,6 +15,7 @@ void main() {
         try {
             variant = Integer.parseInt(scanner.nextLine());
         } catch (NumberFormatException e) {
+            variant = 0;
             System.out.println("Нужно ввести целое число, попробуйте ещё раз.");
         }
 
