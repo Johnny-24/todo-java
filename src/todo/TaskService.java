@@ -12,7 +12,7 @@ import java.util.Scanner;
 public class TaskService {
     private final List<String> tasks = new ArrayList<>();
     private final Scanner scanner;
-    private static final String fileName = "todoListData.txt";
+    private static final String FILE_NAME = "todoListData.txt";
 
     public TaskService(Scanner scanner) {
         this.scanner = scanner;
@@ -79,21 +79,20 @@ public class TaskService {
                 return;
             } else if (variant < 0 || variant > tasks.size()) {
                 System.out.println("Такой задаычи не существует, попробуйте введите другой номер");
+                continue;
             }
 
-            if (variant != 0) {
-                String newTask = "";
-                while (newTask.trim().isEmpty()) {
-                    int index = variant - 1;
-                    System.out.print("Введите новое название задачи: ");
-                    newTask = scanner.nextLine();
-                    if (newTask.trim().isEmpty()) {
-                        System.out.println("Задача не может быть пустой, введите ее еще раз:");
-                    } else {
-                        tasks.set(index, newTask);
-                        System.out.println("Задача изменена!");
-                        System.out.println();
-                    }
+            String newTask = "";
+            while (newTask.trim().isEmpty()) {
+                int index = variant - 1;
+                System.out.print("Введите новое название задачи: ");
+                newTask = scanner.nextLine();
+                if (newTask.trim().isEmpty()) {
+                    System.out.println("Задача не может быть пустой, введите ее еще раз:");
+                } else {
+                    tasks.set(index, newTask);
+                    System.out.println("Задача изменена!");
+                    System.out.println();
                 }
             }
         }
@@ -123,18 +122,18 @@ public class TaskService {
                 continue;
             }
 
-            if (variant != 0) {
-                int index = variant - 1;
-                tasks.remove(index);
-                System.out.println("Задача удалена!");
-                System.out.println();
-            }
+            int index = variant - 1;
+            tasks.remove(index);
+            System.out.println("Задача удалена!");
+            System.out.println();
+            break;
+
         }
     }
 
     // Заполнение сиска из файла
     public void fillFromFile () {
-        Path path = Path.of(fileName);
+        Path path = Path.of(FILE_NAME);
 
         try {
             if (Files.notExists(path)) {
@@ -158,7 +157,7 @@ public class TaskService {
 
     // Запись в файл
     public void writeInFile () {
-        try (PrintWriter file = new PrintWriter(fileName, StandardCharsets.UTF_8)) {
+        try (PrintWriter file = new PrintWriter(FILE_NAME, StandardCharsets.UTF_8)) {
             if (!tasks.isEmpty()) {
                 for (String task : tasks) {
                     file.println(task);
