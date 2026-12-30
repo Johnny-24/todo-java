@@ -5,15 +5,11 @@ import todo.Task;
 void main() {
 
     Task task1 = new Task("Изучить Java");
-    task1.complete();
-    task1.printInfo();
-    task1.reopen();
-    task1.printInfo();
-    task1.complete();
+    Task task2 = new Task("Изучить что то", true);
 
-    if (task1.isCompleted()) {
-        System.out.print("Ура! Задача выполнена!");
-    }
+    task1.printInfo();
+    task2.printInfo();
+
 
 
 

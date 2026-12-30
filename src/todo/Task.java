@@ -4,16 +4,15 @@ public class Task {
     private String  title;
     private boolean completed;
 
-    public Task(String title) {
-        checkTitle(title);
-        this.title = title;
-        this.completed = false;
+    public Task(String title, boolean completed) {
+        this(title);
+        this.completed = completed;
     }
 
-    public Task(String title, boolean completed) {
-        checkTitle(title);
+    public Task(String title) {
+        validateTitle(title);
         this.title = title;
-        this.completed = completed;
+        this.completed = false;
     }
 
     public String getTitle() {
@@ -21,7 +20,7 @@ public class Task {
     }
 
     public void changeTitle(String title) {
-        checkTitle(title);
+        validateTitle(title);
         this.title = title;
     }
 
@@ -37,14 +36,14 @@ public class Task {
         completed = false;
     }
 
-    public void checkTitle(String title) {
-        if (title == null || title.isBlank()) {
-            throw new IllegalArgumentException("Название задачи не может быть пустым");
-        }
-    }
-
     public void printInfo() {
         System.out.print("Задача: " + title + ".");
         System.out.println(" Выполнена: " + (completed ? "Да" : "Нет"));
+    }
+
+    private void validateTitle(String title) {
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("Название задачи не может быть пустым");
+        }
     }
 }
