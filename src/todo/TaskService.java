@@ -10,13 +10,12 @@ import java.util.List;
 import java.util.Scanner;
 
 public class TaskService {
-    private List<String> list;
+    private final List<String> tasks = new ArrayList<>();
     private final Scanner scanner;
-    private final String fileName = "todoListData.txt";
+    private static final String fileName = "todoListData.txt";
 
     public TaskService(Scanner scanner) {
         this.scanner = scanner;
-        this.list = new ArrayList<>();
     }
 
     public void init() {
@@ -25,7 +24,7 @@ public class TaskService {
 
     // Выводит весь список задач в консоль.
     public void printAllTasks () {
-        if (list.isEmpty()) {
+        if (tasks.isEmpty()) {
             System.out.println("Список пуст");
             System.out.println();
             return;
@@ -34,7 +33,7 @@ public class TaskService {
         System.out.println();
         System.out.println("Список задач: ");
         int index = 1;
-        for (String task : list) {
+        for (String task : tasks) {
             System.out.println(index + " " + task);
             index++;
         }
@@ -51,7 +50,7 @@ public class TaskService {
             if (task.trim().isEmpty()) {
                 System.out.println("Задача не может быть пустой, введите ее еще раз:");
             } else {
-                list.add(task);
+                tasks.add(task);
                 System.out.println("Задача добавлена");
                 System.out.println();
             }
@@ -60,14 +59,14 @@ public class TaskService {
 
     // Изменение элемента списка
     public void editTask () {
-        if (list.isEmpty()) {
+        if (tasks.isEmpty()) {
             System.out.println("Список пуст");
             System.out.println();
             return;
         }
 
         int variant = -1;
-        while (variant <= 0 || variant > list.size()) {
+        while (variant < 0) {
             System.out.print("Введите номер задачи или '0' для отмены: ");
             try {
                 variant = Integer.parseInt(scanner.nextLine());
@@ -78,24 +77,22 @@ public class TaskService {
 
             if (variant == 0) {
                 return;
+            } else if (variant < 0 || variant > tasks.size()) {
+                System.out.println("Такой задаычи не существует, попробуйте введите другой номер");
             }
 
             if (variant != 0) {
                 String newTask = "";
                 while (newTask.trim().isEmpty()) {
                     int index = variant - 1;
-                    if (list.size() < variant || variant < 0) {
-                        System.out.println("Такой задаычи не существует, попробуйте введите другой номер");
+                    System.out.print("Введите новое название задачи: ");
+                    newTask = scanner.nextLine();
+                    if (newTask.trim().isEmpty()) {
+                        System.out.println("Задача не может быть пустой, введите ее еще раз:");
                     } else {
-                        System.out.print("Введите новое название задачи: ");
-                        newTask = scanner.nextLine();
-                        if (newTask.trim().isEmpty()) {
-                            System.out.println("Задача не может быть пустой, введите ее еще раз:");
-                        } else {
-                            list.set(index, newTask);
-                            System.out.println("Задача изменена!");
-                            System.out.println();
-                        }
+                        tasks.set(index, newTask);
+                        System.out.println("Задача изменена!");
+                        System.out.println();
                     }
                 }
             }
@@ -104,13 +101,13 @@ public class TaskService {
 
     // Удаление элемента списка
     public void removeTask () {
-        if (list.isEmpty()) {
+        if (tasks.isEmpty()) {
             System.out.println("Список пуст");
             System.out.println();
             return;
         }
         int variant = -1;
-        while (!list.isEmpty() && (variant <= 0 || variant > list.size())) {
+        while (!tasks.isEmpty()) {
             System.out.print("Введите номер задачи или '0' для отмены: ");
             try {
                 variant = Integer.parseInt(scanner.nextLine());
@@ -121,18 +118,16 @@ public class TaskService {
 
             if (variant == 0) {
                 return;
+            } else if (variant < 0 || variant > tasks.size()) {
+                System.out.println("Такой задаычи не существует, попробуйте введите другой номер");
+                continue;
             }
 
             if (variant != 0) {
                 int index = variant - 1;
-                if (list.size() < variant || variant < 0) {
-                    System.out.println("Такой задаычи не существует, попробуйте введите другой номер");
-                } else {
-                    list.remove(index);
-                    variant--;
-                    System.out.println("Задача удалена!");
-                    System.out.println();
-                }
+                tasks.remove(index);
+                System.out.println("Задача удалена!");
+                System.out.println();
             }
         }
     }
@@ -152,7 +147,7 @@ public class TaskService {
                 while (file.hasNextLine()) {
                     String line = file.nextLine();
                     if (!line.isBlank()) {
-                        list.add(line);
+                        tasks.add(line);
                     }
                 }
             }
@@ -164,13 +159,13 @@ public class TaskService {
     // Запись в файл
     public void writeInFile () {
         try (PrintWriter file = new PrintWriter(fileName, StandardCharsets.UTF_8)) {
-            if (!list.isEmpty()) {
-                for (String task : list) {
+            if (!tasks.isEmpty()) {
+                for (String task : tasks) {
                     file.println(task);
                 }
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Ошибка записи в файл: " + e.getMessage());
         }
     }
 }
