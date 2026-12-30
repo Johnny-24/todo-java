@@ -1,9 +1,25 @@
 import java.util.Scanner;
-import todo.TaskService;
+//import todo.TaskService;
+import todo.Task;
 
 void main() {
-    Scanner scanner = new Scanner(System.in);
 
+    Task task1 = new Task("Изучить Java");
+
+    Task task2 = new Task("Изучить Spring", true);
+
+    task1.printInfo();
+    task2.printInfo();
+
+    task1.complete();
+    task1.changeTitle("Изучить Java Core");
+
+    task1.printInfo();
+
+
+
+    /*
+    Scanner scanner = new Scanner(System.in);
     TaskService todoList = new TaskService(scanner);
     todoList.init();
     todoList.fillFromFile();
@@ -41,6 +57,7 @@ void main() {
             }
         }
     }
+    */
 }
 
 /**

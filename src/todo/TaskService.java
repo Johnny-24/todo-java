@@ -83,8 +83,8 @@ public class TaskService {
             }
 
             String newTask = "";
+            int index = variant - 1;
             while (newTask.trim().isEmpty()) {
-                int index = variant - 1;
                 System.out.print("Введите новое название задачи: ");
                 newTask = scanner.nextLine();
                 if (newTask.trim().isEmpty()) {
