@@ -1,21 +1,8 @@
 import java.util.Scanner;
-//import todo.TaskService;
-import todo.Task;
+import todo.TaskService;
+
 
 void main() {
-
-    Task task1 = new Task("Изучить Java");
-    Task task2 = new Task("Изучить что то", true);
-
-    task1.printInfo();
-    task2.printInfo();
-
-
-
-
-
-
-    /*
     Scanner scanner = new Scanner(System.in);
     TaskService todoList = new TaskService(scanner);
     todoList.init();
@@ -23,7 +10,7 @@ void main() {
 
     int variant = 0;
 
-    while (variant != 5) {
+    while (variant != 7) {
         help();
         try {
             variant = Integer.parseInt(scanner.nextLine());
@@ -34,10 +21,10 @@ void main() {
 
         switch (variant) {
             case 1 -> {
-                todoList.printAllTasks();
+                todoList.getTasks();
             }
             case 2 -> {
-                todoList.createTask();
+                todoList.addTask();
             }
             case 3 -> {
                 todoList.editTask();
@@ -46,6 +33,12 @@ void main() {
                 todoList.removeTask();
             }
             case 5 -> {
+                todoList.completeTask();
+            }
+            case 6 -> {
+                todoList.reopenTask();
+            }
+            case 7 -> {
                 todoList.writeInFile();
                 System.out.println("До свидания!");
             }
@@ -54,7 +47,6 @@ void main() {
             }
         }
     }
-    */
 }
 
 /**
@@ -64,7 +56,9 @@ void help () {
     System.out.println("1. Просмотреть весь список задач");
     System.out.println("2. Создать новую задачу");
     System.out.println("3. Изменить задачу");
-    System.out.println("4. удалить задачу");
-    System.out.println("5. Выход");
-    System.out.print("Выберите вариант 1 - 5: ");
+    System.out.println("4. Удалить задачу");
+    System.out.println("5. Выполнить задачу");
+    System.out.println("6. Переоткрыть задачу");
+    System.out.println("7. Выход");
+    System.out.print("Выберите вариант 1 - 7: ");
 }

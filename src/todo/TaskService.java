@@ -1,5 +1,7 @@
 package todo;
 
+import todo.Task;
+
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
@@ -10,7 +12,7 @@ import java.util.List;
 import java.util.Scanner;
 
 public class TaskService {
-    private final List<String> tasks = new ArrayList<>();
+    private final List<Task> tasks = new ArrayList<>();
     private final Scanner scanner;
     private static final String FILE_NAME = "todoListData.txt";
 
@@ -23,7 +25,7 @@ public class TaskService {
     }
 
     // Выводит весь список задач в консоль.
-    public void printAllTasks () {
+    public void getTasks () {
         if (tasks.isEmpty()) {
             System.out.println("Список пуст");
             System.out.println();
@@ -33,27 +35,29 @@ public class TaskService {
         System.out.println();
         System.out.println("Список задач: ");
         int index = 1;
-        for (String task : tasks) {
-            System.out.println(index + " " + task);
+        List<Task> copyOfTasks = List.copyOf(tasks);
+        for (Task task : copyOfTasks) {
+            String taskStatus = task.isCompleted() ? "[x] " : "[ ] ";
+            System.out.println(index + ". " + taskStatus + task.getTitle());
             index++;
         }
         System.out.println();
-
     }
 
     // Создание элемента списка
-    public void createTask () {
-        String task = "";
-        while (task.trim().isEmpty()) {
+    public void addTask () {
+        String taskTitle  = "";
+        while (taskTitle.isBlank()) {
             System.out.print("Введите название задачи: ");
-            task = scanner.nextLine();
-            if (task.trim().isEmpty()) {
-                System.out.println("Задача не может быть пустой, введите ее еще раз:");
-            } else {
-                tasks.add(task);
-                System.out.println("Задача добавлена");
-                System.out.println();
+            taskTitle = scanner.nextLine();
+            if (taskTitle == null || taskTitle.isBlank()) {
+                System.out.println("Название задачи не может быть пустым");
+                continue;
             }
+            Task task = new Task(taskTitle);
+            tasks.add(task);
+            System.out.println("Задача добавлена");
+            System.out.println();
         }
     }
 
@@ -82,15 +86,16 @@ public class TaskService {
                 continue;
             }
 
-            String newTask = "";
+            String newTitle = "";
             int index = variant - 1;
-            while (newTask.trim().isEmpty()) {
+            while (newTitle.trim().isEmpty()) {
                 System.out.print("Введите новое название задачи: ");
-                newTask = scanner.nextLine();
-                if (newTask.trim().isEmpty()) {
+                newTitle = scanner.nextLine();
+                if (newTitle.trim().isEmpty()) {
                     System.out.println("Задача не может быть пустой, введите ее еще раз:");
                 } else {
-                    tasks.set(index, newTask);
+                    Task task = tasks.get(index);
+                    task.changeTitle(newTitle);
                     System.out.println("Задача изменена!");
                     System.out.println();
                 }
@@ -127,7 +132,70 @@ public class TaskService {
             System.out.println("Задача удалена!");
             System.out.println();
             break;
+        }
+    }
 
+    // Отметить задачу как выполененная
+    public void completeTask() {
+        if (tasks.isEmpty()) {
+            System.out.println("Список пуст");
+            System.out.println();
+            return;
+        }
+
+        int variant = -1;
+        while (variant < 0) {
+            System.out.print("Введите номер задачи или '0' для отмены: ");
+            try {
+                variant = Integer.parseInt(scanner.nextLine());
+            } catch (NumberFormatException e) {
+                System.out.println("Нужно ввести целое число, попробуйте ещё раз.");
+                continue;
+            }
+
+            if (variant == 0) {
+                return;
+            } else if (variant < 0 || variant > tasks.size()) {
+                System.out.println("Такой задаычи не существует, попробуйте введите другой номер");
+                continue;
+            }
+            int index = variant - 1;
+            Task task = tasks.get(index);
+            task.complete();
+            System.out.println("Задача выполнена!");
+            System.out.println();
+        }
+    }
+
+    // Отметить задачу как невыполененная
+    public void reopenTask() {
+        if (tasks.isEmpty()) {
+            System.out.println("Список пуст");
+            System.out.println();
+            return;
+        }
+
+        int variant = -1;
+        while (variant < 0) {
+            System.out.print("Введите номер задачи или '0' для отмены: ");
+            try {
+                variant = Integer.parseInt(scanner.nextLine());
+            } catch (NumberFormatException e) {
+                System.out.println("Нужно ввести целое число, попробуйте ещё раз.");
+                continue;
+            }
+
+            if (variant == 0) {
+                return;
+            } else if (variant < 0 || variant > tasks.size()) {
+                System.out.println("Такой задаычи не существует, попробуйте введите другой номер");
+                continue;
+            }
+            int index = variant - 1;
+            Task task = tasks.get(index);
+            task.reopen();
+            System.out.println("Задача переоткрыта!");
+            System.out.println();
         }
     }
 
@@ -146,7 +214,11 @@ public class TaskService {
                 while (file.hasNextLine()) {
                     String line = file.nextLine();
                     if (!line.isBlank()) {
-                        tasks.add(line);
+                        String[] arrayFromLine = line.split("\\|");
+                        boolean completed = Boolean.parseBoolean(arrayFromLine[0]);
+                        String title = arrayFromLine[1];
+                        Task task = new Task(title, completed);
+                        tasks.add(task);
                     }
                 }
             }
@@ -159,8 +231,8 @@ public class TaskService {
     public void writeInFile () {
         try (PrintWriter file = new PrintWriter(FILE_NAME, StandardCharsets.UTF_8)) {
             if (!tasks.isEmpty()) {
-                for (String task : tasks) {
-                    file.println(task);
+                for (Task task : tasks) {
+                    file.println(task.isCompleted() + "|" + task.getTitle());
                 }
             }
         } catch (IOException e) {

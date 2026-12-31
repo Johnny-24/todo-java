@@ -15,6 +15,10 @@ public class Task {
         this.completed = false;
     }
 
+    public boolean isCompleted() {
+        return completed;
+    }
+
     public String getTitle() {
         return title;
     }
@@ -24,10 +28,6 @@ public class Task {
         this.title = title;
     }
 
-    public boolean isCompleted() {
-        return completed;
-    }
-
     public void complete() {
         completed = true;
     }
@@ -35,11 +35,11 @@ public class Task {
     public void reopen() {
         completed = false;
     }
-
-    public void printInfo() {
-        System.out.print("Задача: " + title + ".");
-        System.out.println(" Выполнена: " + (completed ? "Да" : "Нет"));
-    }
+//
+//    public void printInfo() {
+//        System.out.print("Задача: " + title + ".");
+//        System.out.println(" Выполнена: " + (completed ? "Да" : "Нет"));
+//    }
 
     private void validateTitle(String title) {
         if (title == null || title.isBlank()) {
