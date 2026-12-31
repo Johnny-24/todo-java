@@ -1,7 +1,5 @@
 package todo;
 
-import todo.Task;
-
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
@@ -46,7 +44,7 @@ public class TaskService {
     // Создание элемента списка
     public void addTask () {
         String taskTitle  = "";
-        while (taskTitle.isBlank()) {
+        while (true) {
             System.out.print("Введите название задачи: ");
             taskTitle = scanner.nextLine();
             try {
@@ -88,14 +86,15 @@ public class TaskService {
 
             String newTitle = "";
             int index = variant - 1;
-            while (newTitle.trim().isEmpty()) {
+            Task task = tasks.get(index);
+            while (true) {
                 System.out.print("Введите новое название задачи: ");
                 newTitle = scanner.nextLine();
                 try {
-                    Task task = tasks.get(index);
                     task.changeTitle(newTitle);
                     System.out.println("Задача изменена!");
                     System.out.println();
+                    break;
                 } catch (IllegalArgumentException e) {
                     System.out.println(e.getMessage());
                 }
