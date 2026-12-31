@@ -25,7 +25,7 @@ public class TaskService {
     }
 
     // Выводит весь список задач в консоль.
-    public void getTasks () {
+    public void printAllTasks () {
         if (tasks.isEmpty()) {
             System.out.println("Список пуст");
             System.out.println();
@@ -35,8 +35,7 @@ public class TaskService {
         System.out.println();
         System.out.println("Список задач: ");
         int index = 1;
-        List<Task> copyOfTasks = List.copyOf(tasks);
-        for (Task task : copyOfTasks) {
+        for (Task task : tasks) {
             String taskStatus = task.isCompleted() ? "[x] " : "[ ] ";
             System.out.println(index + ". " + taskStatus + task.getTitle());
             index++;
@@ -50,14 +49,15 @@ public class TaskService {
         while (taskTitle.isBlank()) {
             System.out.print("Введите название задачи: ");
             taskTitle = scanner.nextLine();
-            if (taskTitle == null || taskTitle.isBlank()) {
-                System.out.println("Название задачи не может быть пустым");
-                continue;
+            try {
+                Task task = new Task(taskTitle);
+                tasks.add(task);
+                System.out.println("Задача добавлена");
+                System.out.println();
+                break;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
-            Task task = new Task(taskTitle);
-            tasks.add(task);
-            System.out.println("Задача добавлена");
-            System.out.println();
         }
     }
 
@@ -91,13 +91,13 @@ public class TaskService {
             while (newTitle.trim().isEmpty()) {
                 System.out.print("Введите новое название задачи: ");
                 newTitle = scanner.nextLine();
-                if (newTitle.trim().isEmpty()) {
-                    System.out.println("Задача не может быть пустой, введите ее еще раз:");
-                } else {
+                try {
                     Task task = tasks.get(index);
                     task.changeTitle(newTitle);
                     System.out.println("Задача изменена!");
                     System.out.println();
+                } catch (IllegalArgumentException e) {
+                    System.out.println(e.getMessage());
                 }
             }
         }

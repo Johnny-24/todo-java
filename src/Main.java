@@ -21,7 +21,7 @@ void main() {
 
         switch (variant) {
             case 1 -> {
-                todoList.getTasks();
+                todoList.printAllTasks();
             }
             case 2 -> {
                 todoList.addTask();
